@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atmosphere — Real-Time Weather & Forecast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Atmosphere</h1>
+        <p class="subtitle">Real-time weather telemetry &amp; 5-day outlook</p>
+      </div>
+      <div class="header-controls">
+        <button id="unit-toggle" class="btn btn-ghost" aria-label="Toggle temperature unit">
+          &deg;C / &deg;F
+        </button>
+        <button id="key-btn" class="btn btn-ghost" aria-label="Configure API key">
+          API Key
+        </button>
+      </div>
+    </header>
+
+    <!-- API Key Setup Banner (hidden once configured) -->
+    <section id="api-panel" class="card api-panel hidden">
+      <p>Enter your OpenWeatherMap API key (stored locally in your browser):</p>
+      <div class="input-row">
+        <input type="password" id="api-key-input" placeholder="Paste OpenWeatherMap API key..." />
+        <button id="save-key-btn" class="btn btn-primary">Save Key</button>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+      <form id="search-form" class="search-form">
+        <input
+          type="text"
+          id="location-input"
+          placeholder="Search city (e.g., Bengaluru, Tokyo, London)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" id="geo-btn" class="btn btn-secondary" title="Use current location">
+          My Location
+        </button>
+      </form>
+      <div id="recent-searches" class="recent-chips"></div>
+    </section>
+
+    <!-- Status & Error Feedback -->
+    <div id="status-banner" class="status-banner hidden" role="alert"></div>
+    <div id="loader" class="loader hidden" aria-label="Loading weather data"></div>
+
+    <!-- Current Weather Dashboard -->
+    <section id="weather-dashboard" class="dashboard hidden">
+      <article class="card current-card">
+        <div class="current-top">
+          <div>
+            <h2 id="city-name">--</h2>
+            <p id="local-date" class="muted">--</p>
+          </div>
+          <img id="weather-icon" src="" alt="Weather condition icon" />
+        </div>
+
+        <div class="temp-row">
+          <span id="temperature" class="temp-main">--&deg;</span>
+          <div class="condition-meta">
+            <p id="condition-desc" class="condition-title">--</p>
+            <p id="feels-like" class="muted">Feels like --&deg;</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label">Humidity</span>
+            <span id="humidity" class="metric-value">--%</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Wind Speed</span>
+            <span id="wind" class="metric-value">--</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Pressure</span>
+            <span id="pressure" class="metric-value">-- hPa</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Visibility</span>
+            <span id="visibility" class="metric-value">-- km</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Sunrise</span>
+            <span id="sunrise" class="metric-value">--:--</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Sunset</span>
+            <span id="sunset" class="metric-value">--:--</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5-Day Forecast -->
+      <article class="card forecast-card">
+        <h3>5-Day Forecast</h3>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
