@@ -31,4 +31,3 @@ CODECRAFT_WD_05/
 ├── style.css       # Dark glassmorphism theme & responsive grid styles
 ├── script.js       # API integration, state management & DOM rendering
 └── README.md       # Project documentation
-<img width="1141" height="768" alt="Gemini_Generated_Image_9qk69d9qk69d9qk6" src="https://github.com/user-attachments/assets/1857a172-85d8-46d7-95a9-516bfac9a9a2" />
